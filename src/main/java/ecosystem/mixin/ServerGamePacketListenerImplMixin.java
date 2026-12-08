@@ -37,8 +37,8 @@ public abstract class ServerGamePacketListenerImplMixin {
 		if (self == null || self.level().isClientSide()) {
 			return;
 		}
-		InteractionHand hand = packet.getHand();
-		BlockHitResult hit = packet.getHitResult();
+		InteractionHand hand = packet.hand();
+		BlockHitResult hit = packet.hitResult();
 		BlockClicks.onClick(self, self.level(), self.getItemInHand(hand), hand, hit);
 	}
 
